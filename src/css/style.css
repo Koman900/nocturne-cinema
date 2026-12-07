@@ -1,0 +1,1678 @@
+
+/* =========================================
+   NOCTURNE — IDENTITÉ VISUELLE PREMIUM
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #090b10;
+  --surface: #121722;
+  --surface-light: #1a2130;
+  --gold: #d6b36a;
+  --gold-light: #f0d9a5;
+  --text: #f5f2eb;
+  --muted: #a4a5ad;
+  --border: rgba(214, 179, 106, 0.18);
+
+  --font-main: 'DM Sans', sans-serif;
+  --font-title: 'Playfair Display', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--gold);
+  color: #090b10;
+}
+
+/* =========================================
+   HEADER — NAVIGATION PREMIUM
+========================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(9, 11, 16, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  width: min(1200px, 90%);
+  min-height: 82px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-title);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #15120c;
+  background: linear-gradient(135deg, var(--gold-light), #b38b45);
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-dot {
+  color: var(--gold);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold-light);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    width: 92%;
+    min-height: 72px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   HERO — GRANDE BANNIÈRE CINÉMA
+========================================= */
+
+.hero {
+  position: relative;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 90px max(5%, calc((100% - 1200px) / 2));
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 11, 16, 0.98) 0%,
+      rgba(9, 11, 16, 0.88) 45%,
+      rgba(9, 11, 16, 0.25) 100%
+    ),
+    linear-gradient(0deg, #090b10 0%, transparent 35%),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2000&q=85");
+  background-position: center;
+  background-size: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  max-width: 760px;
+  margin: 22px 0;
+  font-family: var(--font-title);
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.hero h1 em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.hero p {
+  max-width: 620px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero a {
+  transition: all 0.25s ease;
+}
+
+.hero a:hover {
+  color: var(--gold-light);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 540px;
+    padding: 65px 6%;
+    background-position: 60% center;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   NOCTURNE — CORRECTION HEADER ET HERO
+========================================= */
+
+/* HEADER */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  min-height: 82px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: rgba(9, 11, 16, 0.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #15120c;
+  background: linear-gradient(135deg, var(--gold-light), #b38b45);
+}
+
+.brand-dot {
+  color: var(--gold);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold-light);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: all 0.25s ease;
+}
+
+.header-search:hover {
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+
+.search-icon {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.header-search kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 620px;
+  padding: 100px 7%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #090b10;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      90deg,
+      #090b10 0%,
+      rgba(9, 11, 16, 0.93) 35%,
+      rgba(9, 11, 16, 0.45) 75%,
+      rgba(9, 11, 16, 0.35) 100%
+    ),
+    linear-gradient(0deg, #090b10 0%, transparent 45%),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2000&q=85");
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 75%);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  margin: 28px 0 22px;
+  font-family: var(--font-title);
+  font-size: clamp(44px, 6vw, 78px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.hero h1 em,
+.cta-panel h2 em {
+  color: var(--gold-light);
+}
+
+.hero-copy {
+  max-width: 580px;
+  color: #c1c0bc;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 42px;
+  color: #aaa9a4;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(214, 179, 106, 0.7);
+}
+
+.meta-separator {
+  color: var(--gold);
+}
+
+.hero-stamp {
+  position: absolute;
+  right: 7%;
+  bottom: 22%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: rgba(240, 217, 165, 0.75);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+.hero-stamp strong {
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 2px;
+}
+
+/* ADAPTATION MOBILE */
+@media (max-width: 760px) {
+  .site-header {
+    min-height: auto;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .header-search {
+    padding: 8px 11px;
+  }
+
+  .header-search kbd {
+    display: none;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 75px 6%;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 9vw, 58px);
+  }
+
+  .hero-stamp {
+    display: none;
+  }
+}
+
+/* =========================================
+   SECTION — SÉLECTION DES FILMS
+========================================= */
+
+.section-shell {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  padding: 110px 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 42px;
+}
+
+.section-heading h2 {
+  margin: 18px 0 12px;
+  font-family: var(--font-title);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+}
+
+.section-heading h2 em {
+  color: var(--gold-light);
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.text-link {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.text-link:hover {
+  color: var(--gold-light);
+}
+
+/* GRILLE DES FILMS */
+
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.film-card {
+  min-width: 0;
+  transition: transform 0.3s ease;
+}
+
+.film-card:hover {
+  transform: translateY(-7px);
+}
+
+.poster-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.poster-link img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.film-card:hover .poster-link img {
+  transform: scale(1.05);
+}
+
+/* BOUTONS */
+
+.button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 22px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  transition: all 0.25s ease;
+}
+
+.button-primary {
+  color: #17130b;
+  background: linear-gradient(135deg, var(--gold-light), #bd9652);
+  border: 1px solid var(--gold);
+}
+
+.button-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(214, 179, 106, 0.2);
+}
+
+.button-ghost,
+.button-outline {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.button-ghost:hover,
+.button-outline:hover {
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+
+.center-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 45px;
+}
+
+.status-message {
+  margin-top: 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* CHARGEMENT */
+
+.skeleton-card {
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  background: linear-gradient(
+    110deg,
+    #121722 25%,
+    #202838 45%,
+    #121722 65%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .film-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .section-shell {
+    width: 90%;
+    padding: 75px 0;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .film-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* =========================================
+   NOCTURNE — CARTES DE FILMS PREMIUM
+========================================= */
+
+.film-card {
+  position: relative;
+  min-width: 0;
+  animation: card-appear 0.6s ease both;
+  animation-delay: calc(var(--card-index, 0) * 80ms);
+  transition: transform 0.35s ease;
+}
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* AFFICHES */
+
+.poster-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(214, 179, 106, 0.2);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.film-poster {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(.2, .7, .2, 1),
+              filter 0.4s ease;
+}
+
+.film-card:hover {
+  transform: translateY(-8px);
+}
+
+.film-card:hover .film-poster {
+  transform: scale(1.06);
+  filter: brightness(0.7);
+}
+
+.film-card:hover .poster-link {
+  border-color: rgba(214, 179, 106, 0.7);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* VOILE DECOUVERTE */
+
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 22px;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 7, 11, 0.95),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.poster-overlay span {
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transform: translateY(12px);
+  transition: transform 0.35s ease;
+}
+
+.poster-overlay b {
+  margin-left: 5px;
+  font-size: 16px;
+}
+
+.film-card:hover .poster-overlay {
+  opacity: 1;
+}
+
+.film-card:hover .poster-overlay span {
+  transform: translateY(0);
+}
+
+/* INFORMATIONS DU FILM */
+
+.film-card-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 2px 0;
+}
+
+.film-card-info h3 {
+  margin: 0 0 7px;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: color 0.25s ease;
+}
+
+.film-card:hover .film-card-info h3 {
+  color: var(--gold-light);
+}
+
+.film-card-info p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.film-type {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* FLECHE DE NAVIGATION */
+
+.card-arrow {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.card-arrow:hover {
+  color: #15120c;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* AFFICHE INDISPONIBLE */
+
+.poster-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, #283044, #10151f 75%);
+  color: var(--gold);
+  font-family: var(--font-title);
+  font-size: 19px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* PETITS ECRANS */
+
+@media (max-width: 640px) {
+  .film-card:hover {
+    transform: none;
+  }
+
+  .poster-overlay {
+    display: none;
+  }
+
+  .film-card-info h3 {
+    font-size: 14px;
+  }
+
+  .card-arrow {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-card,
+  .film-poster,
+  .poster-overlay,
+  .card-arrow {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================
+   NOCTURNE — CITATION CINÉMATOGRAPHIQUE
+========================================= */
+
+.quote-band {
+  position: relative;
+  overflow: hidden;
+  padding: 95px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(214, 179, 106, 0.09),
+      transparent 65%
+    ),
+    linear-gradient(135deg, #121722, #090b10);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.quote-mark {
+  height: 75px;
+  color: var(--gold);
+  font-family: var(--font-title);
+  font-size: 105px;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.quote-band p {
+  max-width: 800px;
+  margin: 20px auto;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: clamp(25px, 3.5vw, 42px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.quote-caption {
+  margin-top: 18px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   NOCTURNE — BLOC DE RECHERCHE
+========================================= */
+
+.cta-panel {
+  position: relative;
+  width: min(1200px, 90%);
+  min-height: 350px;
+  margin: 100px auto;
+  padding: 65px 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 90% 50%,
+      rgba(214, 179, 106, 0.16),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #171e29, #10131b);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.25);
+}
+
+.cta-panel > div:first-child {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.cta-panel h2 {
+  margin: 22px 0 18px;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cta-panel h2 em {
+  color: var(--gold-light);
+}
+
+.cta-panel p {
+  max-width: 550px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.cta-panel > .button {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.cta-orb {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 12%;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(214, 179, 106, 0.2);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 25px rgba(214, 179, 106, 0.025),
+    0 0 0 55px rgba(214, 179, 106, 0.02);
+}
+
+/* =========================================
+   NOCTURNE — PIED DE PAGE
+========================================= */
+
+.site-footer {
+  min-height: 150px;
+  padding: 35px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #07090d;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer .brand {
+  font-size: 21px;
+}
+
+.site-footer .brand-mark {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+
+.site-footer p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-credit {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   ADAPTATION MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .quote-band {
+    padding: 75px 6%;
+  }
+
+  .quote-band p {
+    font-size: 27px;
+  }
+
+  .cta-panel {
+    width: 90%;
+    min-height: auto;
+    margin: 65px auto;
+    padding: 40px 25px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cta-panel > .button {
+    margin-top: 10px;
+  }
+
+  .cta-orb {
+    right: -100px;
+    width: 200px;
+    height: 200px;
+  }
+
+  .site-footer {
+    padding: 30px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
+
+/* =========================================
+   NOCTURNE — PAGE EXPLORER LES FILMS
+========================================= */
+
+.search-main {
+  width: min(1200px, 90%);
+  min-height: 75vh;
+  margin: 0 auto;
+  padding: 85px 0 110px;
+}
+
+.search-intro {
+  max-width: 850px;
+  margin: 0 auto 85px;
+  text-align: center;
+}
+
+.search-intro h1 {
+  margin: 25px 0 18px;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.search-intro h1 em {
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.search-intro > p {
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* FORMULAIRE DE RECHERCHE */
+
+.search-form {
+  width: min(720px, 100%);
+  min-height: 68px;
+  margin: 38px auto 15px;
+  padding: 8px 9px 8px 22px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(145deg, #171e29, #10141d);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-form:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(214, 179, 106, 0.08),
+              0 18px 45px rgba(0, 0, 0, 0.3);
+}
+
+.search-form-icon {
+  color: var(--gold);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.search-form input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-form input::placeholder {
+  color: #777e8a;
+}
+
+.search-form input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.search-form button {
+  min-height: 48px;
+  flex-shrink: 0;
+  padding: 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #17130b;
+  background: linear-gradient(135deg, var(--gold-light), #bd9652);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(214, 179, 106, 0.2);
+}
+
+.search-form button span {
+  font-size: 16px;
+}
+
+.search-hint {
+  color: #858b96 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.3px;
+}
+
+/* RÉSULTATS */
+
+.results-section {
+  padding-top: 55px;
+  border-top: 1px solid var(--border);
+}
+
+.results-heading {
+  margin-bottom: 35px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.results-heading h2 {
+  margin-top: 15px;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 500;
+}
+
+.results-count {
+  padding-bottom: 7px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ÉTAT VIDE */
+
+.empty-state {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(145deg, #121722, #0d1119);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-icon {
+  display: block;
+  margin-bottom: 15px;
+  color: var(--gold);
+  font-size: 45px;
+}
+
+.empty-state h3 {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.search-main .status-message {
+  margin-top: 25px;
+}
+
+/* ADAPTATION MOBILE */
+
+@media (max-width: 760px) {
+  .search-main {
+    width: 90%;
+    padding: 60px 0 75px;
+  }
+
+  .search-intro {
+    margin-bottom: 60px;
+  }
+
+  .search-intro h1 {
+    font-size: clamp(38px, 9vw, 52px);
+  }
+
+  .search-form {
+    min-height: 60px;
+    padding: 6px 7px 6px 14px;
+    gap: 9px;
+  }
+
+  .search-form input {
+    font-size: 12px;
+  }
+
+  .search-form button {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .results-section {
+    padding-top: 40px;
+  }
+
+  .results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .results-heading h2 {
+    font-size: 29px;
+  }
+
+  .empty-state {
+    padding: 45px 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .search-form-icon {
+    display: none;
+  }
+
+  .search-form {
+    padding-left: 10px;
+  }
+
+  .search-form button {
+    padding: 0 9px;
+  }
+
+  .search-form button span {
+    display: none;
+  }
+}
+
+/* =========================================
+   NOCTURNE — PAGE DÉTAIL DU FILM
+========================================= */
+
+.movie-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(214, 179, 106, 0.10), transparent 45%),
+    linear-gradient(180deg, #090b10, #10131b);
+}
+
+.movie-detail {
+  position: relative;
+  min-height: 80vh;
+  padding: 55px 7%;
+  overflow: hidden;
+}
+
+.movie-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 65px;
+  max-width: 1250px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.movie-poster-wrap {
+  position: sticky;
+  top: 110px;
+}
+
+.movie-poster {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(214, 179, 106, 0.25);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55);
+}
+
+.movie-copy {
+  padding: 15px 0 50px;
+}
+
+.movie-copy h1 {
+  margin: 15px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 1.1;
+}
+
+.movie-subline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  margin: 18px 0;
+}
+
+.movie-tags span {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.movie-score {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 25px 0;
+}
+
+.score-star {
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+.movie-score strong {
+  font-size: 1.5rem;
+}
+
+.movie-score span:last-child {
+  color: var(--muted);
+}
+
+.movie-section {
+  margin: 35px 0;
+}
+
+.movie-section h2 {
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  margin-bottom: 15px;
+}
+
+.movie-plot {
+  color: #c4c5cb;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+.movie-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin: 35px 0;
+}
+
+.movie-facts > div {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.movie-facts > div span {
+  display: block;
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.movie-facts strong {
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.ratings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rating-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.rating-item span {
+  color: var(--muted);
+}
+
+.rating-item strong {
+  color: var(--accent);
+}
+
+.movie-back-button {
+  margin-top: 20px;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 760px) {
+  .movie-detail {
+    padding: 35px 5%;
+  }
+
+  .movie-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .movie-poster-wrap {
+    position: static;
+    width: min(100%, 300px);
+    margin: 0 auto;
+  }
+
+  .movie-copy {
+    padding-top: 0;
+  }
+
+  .movie-facts,
+  .ratings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   NOCTURNE — RECOMMANDATIONS DE FILMS
+========================================= */
+
+.recommendations-section {
+  position: relative;
+  width: min(1250px, 90%);
+  margin: 70px auto 30px;
+  padding: 65px 0 85px;
+  border-top: 1px solid var(--border);
+}
+
+.recommendations-section > .eyebrow {
+  margin-bottom: 18px;
+}
+
+.recommendations-section > h2 {
+  margin-bottom: 12px;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+}
+
+.recommendations-section > h2 em {
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.recommendations-description {
+  margin-bottom: 35px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.recommendations-section .film-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.recommendations-section .film-card {
+  min-width: 0;
+}
+
+.recommendations-section .poster-link {
+  border-color: rgba(214, 179, 106, 0.22);
+  border-radius: 9px;
+}
+
+.recommendations-section .film-card:hover .poster-link {
+  border-color: var(--gold);
+}
+
+.recommendations-section .film-card-info h3 {
+  font-size: 16px;
+}
+
+.recommendations-section .status-message {
+  margin-top: 30px;
+  text-align: left;
+}
+
+/* TABLETTES */
+
+@media (max-width: 900px) {
+  .recommendations-section .film-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* MOBILES */
+
+@media (max-width: 640px) {
+  .recommendations-section {
+    width: 90%;
+    margin-top: 45px;
+    padding: 45px 0 60px;
+  }
+
+  .recommendations-section > h2 {
+    font-size: 32px;
+  }
+
+  .recommendations-description {
+    font-size: 13px;
+  }
+
+  .recommendations-section .film-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .recommendations-section .film-card-info h3 {
+    font-size: 13px;
+  }
+}
+

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b10" />
+    <meta name="description" content="Découvrez la fiche détaillée de votre film sur Nocturne." />
+    <title>Détails du film — Nocturne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="brand" href="./index.html" aria-label="Nocturne, accueil"><span class="brand-mark">N</span><span>NOCTURNE<span class="brand-dot">.</span></span></a>
+        <nav class="main-nav" aria-label="Navigation principale"><a class="nav-link" href="./index.html">Accueil</a><a class="nav-link" href="./search.html">Explorer les films</a></nav>
+        <a class="header-search" href="./search.html"><span class="search-icon">⌕</span><span>Rechercher</span><kbd>↵</kbd></a>
+      </header>
+      <main class="movie-main">
+        <a class="back-link" href="./search.html">← Retour à l'exploration</a>
+        <div id="movie-loading" class="movie-loading"><span class="loader"></span><p>Nous préparons votre séance...</p></div>
+        <section id="movie-detail" class="movie-detail" hidden aria-live="polite"></section>
+        <section id="movie-error" class="empty-state" hidden><span class="empty-icon">!</span><h2>Film introuvable</h2><p id="movie-error-message">Impossible de récupérer les informations de ce film.</p><a class="button button-primary" href="./search.html">Retour à la recherche</a></section>
+      </main>
+      <footer class="site-footer"><a class="brand" href="./index.html"><span class="brand-mark">N</span><span>NOCTURNE<span class="brand-dot">.</span></span></a><p>Le plaisir du cinéma, simplement.</p><span class="footer-credit">DONNÉES FILMS : OMDb API</span></footer>
+    </div>
+    <script type="module" src="./src/js/movie.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# Clé API et variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Dépendances
+node_modules/
+
+# Éditeur
+.vscode/
+
+# Système
+.DS_Store
+Thumbs.db

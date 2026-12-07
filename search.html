@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b10" />
+    <meta name="description" content="Recherchez un film dans le catalogue Nocturne." />
+    <title>Explorer les films — Nocturne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="brand" href="./index.html" aria-label="Nocturne, accueil"><span class="brand-mark">N</span><span>NOCTURNE<span class="brand-dot">.</span></span></a>
+        <nav class="main-nav" aria-label="Navigation principale"><a class="nav-link" href="./index.html">Accueil</a><a class="nav-link active" href="./search.html" aria-current="page">Explorer les films</a></nav>
+        <a class="header-search" href="./search.html"><span class="search-icon">⌕</span><span>Rechercher</span><kbd>↵</kbd></a>
+      </header>
+      <main class="search-main">
+        <section class="search-intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LE CATALOGUE NOCTURNE</div>
+          <h1>Quel film vous<br>fait <em>envie ?</em></h1>
+          <p>Un titre en tête ? Un univers à explorer ? Faites votre recherche.</p>
+          <form class="search-form" id="search-form" role="search">
+            <label class="sr-only" for="movie-query">Titre du film à rechercher</label>
+            <span class="search-form-icon" aria-hidden="true">⌕</span>
+            <input id="movie-query" name="q" type="search" placeholder="Rechercher un film, ex. Inception..." autocomplete="off" minlength="3" />
+            <button type="submit" aria-label="Lancer la recherche">Rechercher <span>↗</span></button>
+          </form>
+          <p class="search-hint">Astuce : recherchez de préférence le titre original en anglais.</p>
+        </section>
+        <section class="results-section">
+          <div class="results-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> EXPLORATION</div><h2 id="results-title">À vous de jouer</h2></div><span class="results-count" id="results-count"></span></div>
+          <div class="film-grid" id="search-grid" aria-live="polite" aria-busy="false"></div>
+          <div class="empty-state" id="search-empty"><span class="empty-icon">⌕</span><h3>Votre prochaine découverte vous attend.</h3><p>Saisissez au moins trois caractères pour commencer votre recherche.</p></div>
+          <div class="center-action"><button class="button button-outline" id="load-more-search" type="button" hidden>Charger plus de résultats <span>＋</span></button></div>
+          <p class="status-message" id="search-status" role="status"></p>
+        </section>
+      </main>
+      <footer class="site-footer"><a class="brand" href="./index.html"><span class="brand-mark">N</span><span>NOCTURNE<span class="brand-dot">.</span></span></a><p>Le plaisir du cinéma, simplement.</p><span class="footer-credit">DONNÉES FILMS : OMDb API</span></footer>
+    </div>
+    <script type="module" src="./src/js/search.js"></script>
+  </body>
+</html>
