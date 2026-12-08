@@ -6,7 +6,7 @@ const loadButton = document.querySelector("#load-more-home");
 const status = document.querySelector("#home-status");
 let page = 1;
 let loading = false;
-const maxPage = 3;
+const maxPage = 10;
 
 async function loadMovies() {
   if (loading || page > maxPage) return;

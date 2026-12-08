@@ -1,7 +1,11 @@
 # NOCTURNE — Application de découverte de films
 
 Application web responsive de consultation et de recherche de films, réalisée avec HTML, CSS, JavaScript ES modules, Vite et l'API OMDb.
+## Dépôt GitHub
 
+Retrouvez le code source du projet Nocturne sur GitHub :
+
+https://github.com/Koman900/nocturne-cinema
 ## Fonctionnalités
 
 - Accueil avec une sélection éditoriale de films et un chargement progressif.
