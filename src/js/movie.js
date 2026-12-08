@@ -113,7 +113,7 @@ async function loadRecommendations(movie) {
         };
       })
       // 4. Écarter les films sans genre commun
-      .filter(item => item.score >= (targetGenres.length >= 2 ? 2 : 1))
+      .filter(item => item.score >= 1)
       .sort((a, b) => b.score - a.score);
 
     // 5. Garder les quatre meilleurs résultats
